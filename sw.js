@@ -1,9 +1,13 @@
-// 오프라인에서도 마지막으로 받은 데이터를 보여 주기 위한 최소 서비스워커 (v3)
-var CACHE = "unit-price-v3";
+// 오프라인에서도 마지막으로 받은 데이터를 보여 주기 위한 최소 서비스워커 (v4)
+var CACHE = "unit-price-v4";
 var ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./data/items.json",
   "./images/water.webp", "./images/cider.webp", "./images/wipes.webp", "./images/tissue.webp",
-  "./images/dishsoap.webp", "./images/rice.webp", "./images/ramen.webp", "./images/coffee.webp"
+  "./images/dishsoap.webp", "./images/rice.webp", "./images/ramen.webp", "./images/coffee.webp",
+  "./images/cola.webp", "./images/barley.webp", "./images/kanu.webp", "./images/almond.webp",
+  "./images/pocari.webp", "./images/downy.webp", "./images/rique.webp", "./images/perio.webp",
+  "./images/kitchentowel.webp", "./images/bidetwipes.webp", "./images/scrubber.webp", "./images/spam.webp",
+  "./images/tuna.webp", "./images/canolaoil.webp", "./images/zipperbag.webp", "./images/jinramen.webp"
 ];
 
 self.addEventListener("install", function (event) {

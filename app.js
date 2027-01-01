@@ -2,7 +2,13 @@
   "use strict";
 
   var DATA_URL = "data/items.json";
-  var state = { data: null, category: "all" };
+  var state = { data: null, category: "all", sort: "save" };
+
+  var SORT_DEFS = [
+    { id: "save", label: "절약액 큰 순" },
+    { id: "pct", label: "절약률 높은 순" },
+    { id: "cat", label: "카테고리별" }
+  ];
 
   function won(n) {
     return Number(n).toLocaleString("ko-KR") + "원";
@@ -272,6 +278,29 @@
     setTimeout(function () { el.classList.remove("is-flash"); }, 1800);
   }
 
+  // 정렬: 절약액 큰 순 / 절약률 높은 순 / 카테고리별(원래 카테고리 순서 유지)
+  function sortedList(list, data) {
+    var arr = list.slice();
+    if (state.sort === "cat") {
+      var order = data.categories.map(function (c) { return c.id; });
+      arr.sort(function (a, b) {
+        return order.indexOf(a.category) - order.indexOf(b.category);
+      });
+      return arr;
+    }
+    arr.sort(function (a, b) {
+      var ra = evaluate(a);
+      var rb = evaluate(b);
+      var va = state.sort === "pct" ? ra.pct : ra.save;
+      var vb = state.sort === "pct" ? rb.pct : rb.save;
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      return vb - va;
+    });
+    return arr;
+  }
+
   function render() {
     var data = state.data;
     if (!data) return;
@@ -296,9 +325,29 @@
       return state.category === "all" || it.category === state.category;
     });
 
+    var sortrow = document.getElementById("sortrow");
+    if (sortrow) {
+      sortrow.innerHTML =
+        '<span class="sort-label">정렬</span>' +
+        SORT_DEFS.map(function (s) {
+          return (
+            '<button type="button" class="sort-chip" data-sort="' + s.id + '" aria-pressed="' +
+            (state.sort === s.id ? "true" : "false") + '">' + s.label + "</button>"
+          );
+        }).join("");
+      Array.prototype.forEach.call(sortrow.querySelectorAll(".sort-chip"), function (btn) {
+        btn.addEventListener("click", function () {
+          state.sort = btn.getAttribute("data-sort");
+          render();
+        });
+      });
+    }
+
+    var shown = sortedList(list, data);
+
     document.getElementById("best").innerHTML = bestHtml(list);
     document.getElementById("stats").innerHTML = statsHtml(list);
-    document.getElementById("cards").innerHTML = list.map(function (it) { return cardHtml(it, data); }).join("");
+    document.getElementById("cards").innerHTML = shown.map(function (it) { return cardHtml(it, data); }).join("");
 
     Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (btn) {
       btn.addEventListener("click", function () {
