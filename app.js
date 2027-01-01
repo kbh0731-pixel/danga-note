@@ -87,95 +87,189 @@
     var nu = unitPrice(item, item.naver);
 
     if (c == null || n == null) {
-      return { cheaper: "unknown", cu: cu, nu: nu, save: null, pct: null };
+      return { cheaper: "unknown", c: c, n: n, cu: cu, nu: nu, save: null, pct: null };
     }
     if (c === n) {
-      return { cheaper: "tie", cu: cu, nu: nu, save: 0, pct: 0 };
+      return { cheaper: "tie", c: c, n: n, cu: cu, nu: nu, save: 0, pct: 0 };
     }
     var cheaper = c < n ? "coupang" : "naver";
     var save = Math.abs(c - n);
     var pct = (save / Math.max(c, n)) * 100;
-    return { cheaper: cheaper, cu: cu, nu: nu, save: save, pct: pct };
+    return { cheaper: cheaper, c: c, n: n, cu: cu, nu: nu, save: save, pct: pct };
   }
 
-  function shopBlock(item, key, res) {
-    var shop = item[key];
-    var label = key === "coupang" ? "쿠팡" : "네이버";
+  function pctLabel(pct) {
+    if (pct >= 10) return String(Math.round(pct));
+    return (Math.round(pct * 10) / 10).toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+  }
+
+  function shopLabel(key) { return key === "coupang" ? "쿠팡" : "네이버"; }
+
+  function calcLine(item, key, shop) {
     var eff = effective(shop);
-    var unit = key === "coupang" ? res.cu : res.nu;
+    var unit = unitPrice(item, shop);
+    if (eff == null) return "가격 미확인";
+    var ship = shop.shipping ? "상품 " + won(shop.price) + " + 배송비 " + won(shop.shipping) : "상품 " + won(shop.price) + " + 무료배송";
+    return ship + " = " + won(eff) + " · " + item.unit_label + " " + formatUnit(unit) + "원";
+  }
+
+  function detailShop(item, key, res) {
+    var shop = item[key];
+    var eff = effective(shop);
     var isWin = res.cheaper === key;
-    var priceHtml;
-    if (eff == null) {
-      priceHtml = '<div class="price na">실측 확인 필요</div>';
-    } else {
-      priceHtml =
-        '<div class="price">' + won(eff) + "</div>" +
-        '<div class="ship">' +
-        (shop.shipping ? "상품 " + won(shop.price) + " + 배송비 " + won(shop.shipping) : "무료배송") +
-        "</div>";
+    var label = shopLabel(key);
+    var priceHtml = eff == null
+      ? '<span class="d-price na">미확인</span>'
+      : '<span class="d-price">' + won(eff) + "</span>";
+    var cls = key === "naver" ? "naver" : "coupang";
+    var meta = [];
+    if (shop.checked_at) meta.push("확인 " + esc(shop.checked_at));
+    if (shop.source_url) {
+      var linkText = key === "coupang"
+        ? (eff == null ? "쿠팡 열기 ↗" : "쿠팡 가격 출처 보기 ↗")
+        : "네이버 검색 결과 보기 ↗";
+      meta.push('<a href="' + esc(shop.source_url) + '" target="_blank" rel="noopener noreferrer">' + linkText + "</a>");
     }
     return (
-      '<div class="shop' + (isWin ? " win" : "") + '">' +
-        '<div class="shop-name">' + label + (isWin ? '<span class="win-tag">더 싸요</span>' : "") + "</div>" +
-        priceHtml +
-        (unit != null ? '<div class="unit-small">' + esc(item.unit_label) + " " + formatUnit(unit) + "원</div>" : "") +
-        '<div class="prod">' + esc(shop.name) + "</div>" +
-        (key === "coupang"
-          ? '<a class="btn btn-search" href="#coupang-search-widget" data-search="' + esc(searchTerm(item)) + '">쿠팡 검색창으로 이동</a>' +
-            '<p class="pending search-hint">상품명 복사 후 위 검색창에 붙여넣기</p>'
-          : '<a class="btn na disabled" href="#" aria-disabled="true" data-affiliate="' + key + '">' + label + "에서 보기</a>" +
-            '<p class="pending">제휴 링크 아님 · 직접 검색</p>') +
+      '<div class="d-shop' + (isWin ? " win " + (key === "naver" ? "naver" : "") : "") + '">' +
+        '<div class="d-head"><span class="d-name ' + cls + '">' + label + (isWin ? " · 더 싸요" : "") + "</span>" + priceHtml + "</div>" +
+        '<p class="d-prod">' + esc(shop.name) + "</p>" +
+        '<p class="d-calc">' + esc(calcLine(item, key, shop)) + "</p>" +
+        (shop.source_note ? '<p class="d-note">' + esc(shop.source_note) + "</p>" : "") +
+        '<p class="d-meta">' + meta.join("") + "</p>" +
       "</div>"
+    );
+  }
+
+  function detailHtml(item, res, data) {
+    var saveLine;
+    if (res.cheaper === "coupang" || res.cheaper === "naver") {
+      saveLine = '<p class="d-save">같은 양으로 맞추면 ' + won(res.save) + " (" + res.pct.toFixed(1) + "%) 아낍니다 · " + shopLabel(res.cheaper) + " 승</p>";
+    } else if (res.cheaper === "tie") {
+      saveLine = '<p class="d-save neutral">두 곳 배송비 포함 실결제가가 ' + won(res.c) + "으로 같습니다.</p>";
+    } else {
+      saveLine = '<p class="d-save neutral">쿠팡 가격을 직접 확인하지 못해 네이버 최저가 기준 단가만 보여 드립니다.</p>';
+    }
+    var notice = data.meta.image_notice || "상품 이미지는 이해를 돕기 위한 대표(생성) 이미지입니다.";
+    return (
+      saveLine +
+      detailShop(item, "coupang", res) +
+      detailShop(item, "naver", res) +
+      '<p class="d-rule">' + esc(data.meta.price_rule) + "</p>" +
+      '<p class="d-warn">' + esc(data.meta.disclaimer) + "</p>" +
+      '<p class="d-img">' + esc(notice) + "</p>"
     );
   }
 
   function cardHtml(item, data) {
     var res = evaluate(item);
-    var catLabel = (data.categories.filter(function (c) { return c.id === item.category; })[0] || {}).label || "";
-    var checked = item.coupang.checked_at
-      ? "확인 " + item.coupang.checked_at
-      : "쿠팡 확인 " + item.naver.checked_at;
+    var sid = esc(item.id);
+    var img = item.image ? esc(item.image) : "icons/icon-192.png";
+
+    // 1줄: 승자 배지 + 절약 강조
+    var line1 = "";
+    var mainPrice, otherHtml;
+    if (res.cheaper === "coupang") {
+      line1 =
+        '<span class="win-badge coupang">쿠팡 승</span>' +
+        '<span class="discount">−' + pctLabel(res.pct) + "%</span>" +
+        '<span class="save">' + won(res.save) + " 절약</span>";
+      mainPrice = won(res.c);
+      otherHtml = '<span class="other">네이버 <s>' + won(res.n) + "</s></span>";
+    } else if (res.cheaper === "naver") {
+      line1 =
+        '<span class="win-badge naver">네이버 승</span>' +
+        '<span class="discount">−' + pctLabel(res.pct) + "%</span>" +
+        '<span class="save">' + won(res.save) + " 절약</span>";
+      mainPrice = won(res.n);
+      otherHtml = '<span class="other">쿠팡 <s>' + won(res.c) + "</s></span>";
+    } else if (res.cheaper === "tie") {
+      line1 =
+        '<span class="win-badge tie">동일가</span>' +
+        '<span class="save neutral">같은 가격</span>';
+      mainPrice = won(res.c);
+      otherHtml = '<span class="other">쿠팡도 ' + won(res.c) + "</span>";
+    } else {
+      line1 =
+        '<span class="win-badge unknown">쿠팡 미확인</span>' +
+        '<span class="save neutral">네이버 최저가 기준</span>';
+      mainPrice = res.n != null ? won(res.n) : "확인 필요";
+      otherHtml = '<span class="other warn">쿠팡 가격 확인 필요</span>';
+    }
 
     var unitShown = res.cheaper === "naver" ? res.nu : res.cu;
     if (unitShown == null) unitShown = res.nu != null ? res.nu : res.cu;
+    var unitHtml = unitShown != null
+      ? '<span class="unit-pill">' + esc(item.unit_label) + " " + formatUnit(unitShown) + "원</span>"
+      : "";
 
-    var badge;
-    var saveLine = "";
-    if (res.cheaper === "coupang") {
-      badge = '<span class="badge">쿠팡이 더 싸요</span>';
-      saveLine = '<span class="save">같은 양이면 ' + won(res.save) + " 아껴요 (" + res.pct.toFixed(1) + "%)</span>";
-    } else if (res.cheaper === "naver") {
-      badge = '<span class="badge">네이버가 더 싸요</span>';
-      saveLine = '<span class="save">같은 양이면 ' + won(res.save) + " 아껴요 (" + res.pct.toFixed(1) + "%)</span>";
-    } else if (res.cheaper === "tie") {
-      badge = '<span class="badge tie">두 곳이 같은 가격</span>';
-      saveLine = '<span class="save">실결제가(배송비 포함) 기준</span>';
-    } else {
-      badge = '<span class="badge unknown">쿠팡 가격 실측 확인 필요</span>';
-      saveLine = '<span class="save">네이버 최저가 기준 단가입니다</span>';
-    }
-
-    var notes = [];
-    if (item.coupang.source_note) notes.push("쿠팡: " + item.coupang.source_note);
-    if (item.naver.source_note) notes.push("네이버: " + item.naver.source_note);
+    var checked = item.coupang.checked_at || item.naver.checked_at || "";
+    var micro = "확인 " + esc(checked) + " · 배송비 포함 · 변동 가능";
 
     return (
-      '<article class="card" data-category="' + esc(item.category) + '">' +
-        '<div class="card-head">' +
-          '<span class="cat">' + esc(catLabel) + "</span>" +
-          '<span class="checked">' + esc(checked) + "</span>" +
+      '<article class="item" id="item-' + sid + '" data-category="' + esc(item.category) + '">' +
+        '<div class="item-main">' +
+          '<div class="thumb"><img src="' + img + '" alt="' + esc(item.title) + ' 대표 이미지" width="88" height="88" loading="lazy" decoding="async"></div>' +
+          '<div class="info">' +
+            '<div class="line1">' + line1 + "</div>" +
+            '<h2 class="title">' + esc(item.title) + "</h2>" +
+            '<div class="prices"><span class="now">' + mainPrice + "</span></div>" +
+            '<div class="sub">' + unitHtml + otherHtml + "</div>" +
+            '<div class="actions">' +
+              '<button type="button" class="btn-search" data-search="' + esc(searchTerm(item)) + '">쿠팡 검색</button>' +
+              '<button type="button" class="btn-detail" aria-expanded="false" aria-controls="d-' + sid + '">상세 ▾</button>' +
+            "</div>" +
+          "</div>" +
         "</div>" +
-        "<h2>" + esc(item.title) + "</h2>" +
-        '<div class="unit-wrap">' +
-          '<p class="unit-label">같은 양으로 맞춘 단가 (' + esc(item.unit_label) + ")</p>" +
-          '<p class="unit-value">' + formatUnit(unitShown) + "<small>원</small></p>" +
-          '<div class="badge-row">' + badge + saveLine + "</div>" +
-        "</div>" +
-        '<div class="compare">' + shopBlock(item, "coupang", res) + shopBlock(item, "naver", res) + "</div>" +
-        '<p class="card-note">' + notes.map(esc).join("<br>") + "</p>" +
-        '<p class="card-warning">가격·배송비는 확인 시점 기준이며 변동될 수 있습니다. 쿠폰·카드할인·회원가는 반영하지 않았습니다.</p>' +
+        '<p class="micro">' + micro + "</p>" +
+        '<div class="detail" id="d-' + sid + '" hidden>' + detailHtml(item, res, data) + "</div>" +
       "</article>"
     );
+  }
+
+  function bestHtml(list) {
+    var ranked = list
+      .map(function (it) { return { item: it, res: evaluate(it) }; })
+      .filter(function (x) { return x.res.save != null && x.res.save > 0; })
+      .sort(function (a, b) { return b.res.save - a.res.save; })
+      .slice(0, 3);
+    if (!ranked.length) return "";
+    var cards = ranked.map(function (x, i) {
+      var w = x.res.cheaper;
+      var wLabel = w === "coupang" ? "쿠팡 승" : w === "naver" ? "네이버 승" : "";
+      return (
+        '<button type="button" class="best-card" data-goto="item-' + esc(x.item.id) + '">' +
+          '<span class="best-rank">' + (i + 1) + "</span>" +
+          '<span class="best-name">' + esc(x.item.short || x.item.title) + "</span>" +
+          '<span class="best-save">−' + won(x.res.save) + "</span>" +
+          '<span class="best-sub"><b class="' + w + '">' + wLabel + "</b> " + pctLabel(x.res.pct) + "% 절약</span>" +
+        "</button>"
+      );
+    }).join("");
+    return (
+      '<div class="best-head"><h2>오늘의 <em>최대 절약</em></h2><span>TOP ' + ranked.length + " · 탭하면 해당 상품으로</span></div>" +
+      '<div class="best-row">' + cards + "</div>"
+    );
+  }
+
+  function statsHtml(list) {
+    var counts = { coupang: 0, naver: 0, tie: 0, unknown: 0 };
+    list.forEach(function (it) {
+      var r = evaluate(it).cheaper;
+      if (counts[r] != null) counts[r] += 1;
+    });
+    var out = ['<span class="stat">총 <strong>' + list.length + "품목</strong></span>"];
+    out.push('<span class="stat coupang">쿠팡 승 <strong>' + counts.coupang + "</strong></span>");
+    out.push('<span class="stat naver">네이버 승 <strong>' + counts.naver + "</strong></span>");
+    out.push('<span class="stat tie">동일가 <strong>' + counts.tie + "</strong></span>");
+    if (counts.unknown) out.push('<span class="stat unknown">쿠팡 미확인 <strong>' + counts.unknown + "</strong></span>");
+    return out.join("");
+  }
+
+  function flash(el) {
+    if (!el) return;
+    el.classList.add("is-flash");
+    setTimeout(function () { el.classList.remove("is-flash"); }, 1800);
   }
 
   function render() {
@@ -186,12 +280,13 @@
     document.getElementById("rule").textContent = data.meta.price_rule;
     document.getElementById("disclosure").textContent = data.meta.disclosure;
     document.getElementById("disclaimer").textContent = data.meta.disclaimer;
+    if (data.meta.image_notice) document.getElementById("image-notice").textContent = data.meta.image_notice;
 
     var chips = document.getElementById("chips");
     chips.innerHTML = data.categories
       .map(function (c) {
         return (
-          '<button class="chip" role="tab" data-cat="' + esc(c.id) + '" aria-selected="' +
+          '<button type="button" class="chip" role="tab" data-cat="' + esc(c.id) + '" aria-selected="' +
           (state.category === c.id ? "true" : "false") + '">' + esc(c.label) + "</button>"
         );
       })
@@ -201,22 +296,8 @@
       return state.category === "all" || it.category === state.category;
     });
 
-    var verified = list.filter(function (it) {
-      return effective(it.coupang) != null && effective(it.naver) != null;
-    });
-    var counts = { coupang: 0, naver: 0, tie: 0 };
-    verified.forEach(function (it) {
-      var r = evaluate(it).cheaper;
-      if (counts[r] != null) counts[r] += 1;
-    });
-
-    document.getElementById("summary").innerHTML =
-      "이번에 공개 웹에서 확인한 품목 <strong>" + list.length + "개</strong> · " +
-      "쿠팡이 싼 품목 <strong>" + counts.coupang + "개</strong>, 네이버가 싼 품목 <strong>" + counts.naver + "개</strong>, " +
-      "같은 가격 <strong>" + counts.tie + "개</strong>" +
-      (list.length !== verified.length ? " (쿠팡 가격 미확인 " + (list.length - verified.length) + "개)" : "") +
-      "<br>모든 가격은 배송비 포함 실결제가를 총량으로 나눈 단가로 비교했습니다.";
-
+    document.getElementById("best").innerHTML = bestHtml(list);
+    document.getElementById("stats").innerHTML = statsHtml(list);
     document.getElementById("cards").innerHTML = list.map(function (it) { return cardHtml(it, data); }).join("");
 
     Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (btn) {
@@ -227,19 +308,40 @@
       });
     });
 
-    Array.prototype.forEach.call(document.querySelectorAll('[data-affiliate]'), function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); });
+    Array.prototype.forEach.call(document.querySelectorAll(".best-card"), function (btn) {
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-goto"));
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        flash(target);
+      });
     });
 
-    Array.prototype.forEach.call(document.querySelectorAll("[data-search]"), function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        var term = a.getAttribute("data-search") || "";
+    Array.prototype.forEach.call(document.querySelectorAll(".btn-detail"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("aria-controls");
+        var box = document.getElementById(id);
+        if (!box) return;
+        var open = box.hasAttribute("hidden");
+        if (open) {
+          box.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          btn.textContent = "접기 ▴";
+        } else {
+          box.setAttribute("hidden", "");
+          btn.setAttribute("aria-expanded", "false");
+          btn.textContent = "상세 ▾";
+        }
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-search]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var term = btn.getAttribute("data-search") || "";
         var widget = document.getElementById("coupang-search-widget");
         if (widget) {
           widget.scrollIntoView({ behavior: "smooth", block: "start" });
-          widget.classList.add("is-flash");
-          setTimeout(function () { widget.classList.remove("is-flash"); }, 1800);
+          flash(widget);
         }
         copyText(term).then(function (ok) {
           if (ok) {
@@ -257,7 +359,7 @@
     .then(function (json) { state.data = json; render(); })
     .catch(function (err) {
       document.getElementById("cards").innerHTML =
-        '<p class="card-warning">데이터를 불러오지 못했습니다. (로컬 서버로 열었는지 확인해 주세요) ' + esc(err) + "</p>";
+        '<p class="d-warn">데이터를 불러오지 못했습니다. (로컬 서버로 열었는지 확인해 주세요) ' + esc(err) + "</p>";
     });
 
   if ("serviceWorker" in navigator) {

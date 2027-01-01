@@ -1,12 +1,28 @@
-// 오프라인에서도 마지막으로 받은 데이터를 보여 주기 위한 최소 서비스워커
-var CACHE = "unit-price-v2";
-var ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./data/items.json"];
+// 오프라인에서도 마지막으로 받은 데이터를 보여 주기 위한 최소 서비스워커 (v3)
+var CACHE = "unit-price-v3";
+var ASSETS = [
+  "./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./data/items.json",
+  "./images/water.webp", "./images/cider.webp", "./images/wipes.webp", "./images/tissue.webp",
+  "./images/dishsoap.webp", "./images/rice.webp", "./images/ramen.webp", "./images/coffee.webp"
+];
 
 self.addEventListener("install", function (event) {
+  self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(ASSETS); }));
 });
 
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
 self.addEventListener("fetch", function (event) {
+  if (event.request.method !== "GET") return;
+  var url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
     caches.match(event.request).then(function (hit) {
       return hit || fetch(event.request).then(function (res) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1f2a44">
+  <meta name="theme-color" content="#161f33">
   <title>단가 비교 노트 — 쿠팡 vs 네이버</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png">
@@ -11,18 +11,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <header class="top">
-      <div class="brand">
+  <header class="topbar" id="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#top" aria-label="단가 비교 노트 홈">
         <span class="logo" aria-hidden="true">₩</span>
-        <div>
-          <h1>단가 비교 노트</h1>
-          <p class="tagline">쿠팡 vs 네이버, 같은 양으로 환산해 비교</p>
-        </div>
-      </div>
-      <p class="updated" id="updated">불러오는 중…</p>
-    </header>
+        <span class="brand-text">
+          <strong>단가 비교 노트</strong>
+          <span class="tagline">쿠팡 vs 네이버 · 같은 양 환산</span>
+        </span>
+      </a>
+      <span class="updated" id="updated">불러오는 중…</span>
+    </div>
+    <nav class="chips" id="chips" role="tablist" aria-label="카테고리 필터"></nav>
+  </header>
 
+  <div class="app" id="top">
     <section class="search-widget" id="coupang-search-widget" aria-label="쿠팡 공식 검색 위젯">
       <p class="widget-label"><span class="widget-dot" aria-hidden="true"></span>쿠팡에서 바로 최저가·단가 검색</p>
       <div class="widget-frame">
@@ -31,20 +34,18 @@
       <p class="widget-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
-    <nav class="filters" aria-label="카테고리 필터">
-      <div class="chips" id="chips" role="tablist"></div>
-    </nav>
-
     <main>
-      <section class="summary" id="summary" aria-live="polite"></section>
-      <section class="cards" id="cards" aria-live="polite"></section>
+      <section class="best" id="best" aria-label="오늘의 최대 절약"></section>
+      <section class="stats" id="stats" aria-live="polite"></section>
+      <section class="list" id="cards" aria-live="polite"></section>
       <p class="rule" id="rule"></p>
     </main>
 
     <footer class="foot">
       <p class="disclosure" id="disclosure"></p>
       <p class="disclaimer" id="disclaimer"></p>
-      <p class="source">가격 출처: 네이버 검색 '네이버 가격비교' 영역, 쿠팡 공개 가격 추적 사이트(쿠알·꿀타임·로우차트 등). 각 카드의 '확인' 시각과 출처 링크 참고.</p>
+      <p class="source">가격 출처: 네이버 검색 '네이버 가격비교' 영역, 쿠팡 공개 가격 추적 사이트(쿠알·꿀타임·로우차트 등). 각 상품의 '상세'에서 확인 시각과 출처 링크를 볼 수 있습니다.</p>
+      <p class="image-notice" id="image-notice">상품 이미지는 이해를 돕기 위한 대표(생성) 이미지입니다.</p>
       <p class="copyright">© 2027 단가 비교 노트 (가칭) · 상단 검색창은 쿠팡 파트너스 공식 검색 위젯입니다.</p>
     </footer>
   </div>

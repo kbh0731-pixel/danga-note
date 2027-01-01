@@ -3,6 +3,8 @@
 쿠팡과 네이버 최저가를 같은 양(10m당·1매당·100ml당)으로 환산해 비교하는 생필품 단가 큐레이션 정적 웹/PWA입니다.
 
 - 공개 주소: https://kbh0731-pixel.github.io/danga-note/
-- 구성: `index.html`, `style.css`, `app.js`, `manifest.json`, `sw.js`, `data/items.json`, `icons/`
-- 상단 검색창은 쿠팡 파트너스 공식 검색 위젯입니다.
+- 구성: `index.html`, `style.css`, `app.js`, `manifest.json`, `sw.js`, `data/items.json`, `icons/`, `images/`
+- v3: 상단 슬림 sticky 바(로고·카테고리 칩) + 쿠팡 공식 검색 위젯 + 오늘의 최대 절약 TOP 3 + 좌측 88×88 썸네일 리스트 카드(상세 아코디언 접힘)
+- 상품 이미지 8장: `images/*.webp` (512×512). 기존 쇼츠 스튜디오 컷 3장(화장지·물티슈·주방세제) 재사용 + 나머지 5장 AI 생성. **상품 이미지는 이해를 돕기 위한 대표(생성) 이미지입니다.**
+- 상단 검색창은 쿠팡 파트너스 공식 검색 위젯(`https://coupa.ng/csokxY`)입니다.
 - 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
