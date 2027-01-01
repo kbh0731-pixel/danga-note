@@ -56,6 +56,77 @@
       <p class="widget-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
+    <section class="calc-card" id="calc" aria-labelledby="calc-title">
+      <div class="calc-head">
+        <div class="calc-head-text">
+          <span class="calc-kicker">실시간 단가 계산</span>
+          <h2 class="calc-title" id="calc-title">내 장바구니 단가 계산기 <em>A vs B</em></h2>
+        </div>
+        <button type="button" class="calc-toggle" id="calc-toggle" aria-expanded="true" aria-controls="calc-body">접기 ▴</button>
+      </div>
+      <div class="calc-body" id="calc-body">
+        <div class="calc-units" role="group" aria-label="용량·수량 단위 선택">
+          <button type="button" class="calc-unit" aria-pressed="true" data-unit="count">개/매</button>
+          <button type="button" class="calc-unit" aria-pressed="false" data-unit="m">m</button>
+          <button type="button" class="calc-unit" aria-pressed="false" data-unit="ml">ml</button>
+          <button type="button" class="calc-unit" aria-pressed="false" data-unit="g">g</button>
+          <button type="button" class="calc-unit" aria-pressed="false" data-unit="L">L</button>
+          <button type="button" class="calc-unit" aria-pressed="false" data-unit="kg">kg</button>
+        </div>
+
+        <div class="calc-prod calc-prod-a">
+          <div class="calc-prod-head">
+            <span class="calc-tag a" aria-hidden="true">A</span>
+            <input class="calc-name" id="calc-a-name" type="text" value="쿠팡" maxlength="12" autocomplete="off" placeholder="상품 A" aria-label="상품 A 이름">
+          </div>
+          <div class="calc-fields">
+            <label class="cf"><span>가격(원)</span><input id="calc-a-price" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 21,570"></label>
+            <label class="cf"><span>총 용량/수량</span><input id="calc-a-qty" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 30"></label>
+            <label class="cf cf-small"><span>× 개수(선택)</span><input id="calc-a-count" type="text" inputmode="numeric" autocomplete="off" placeholder="1"></label>
+            <label class="cf cf-ship"><span>배송비(원)</span><input id="calc-a-ship" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+          </div>
+        </div>
+
+        <div class="calc-prod calc-prod-b">
+          <div class="calc-prod-head">
+            <span class="calc-tag b" aria-hidden="true">B</span>
+            <input class="calc-name" id="calc-b-name" type="text" value="네이버" maxlength="12" autocomplete="off" placeholder="상품 B" aria-label="상품 B 이름">
+          </div>
+          <div class="calc-fields">
+            <label class="cf"><span>가격(원)</span><input id="calc-b-price" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 18,340"></label>
+            <label class="cf"><span>총 용량/수량</span><input id="calc-b-qty" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 30"></label>
+            <label class="cf cf-small"><span>× 개수(선택)</span><input id="calc-b-count" type="text" inputmode="numeric" autocomplete="off" placeholder="1"></label>
+            <label class="cf cf-ship"><span>배송비(원)</span><input id="calc-b-ship" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+          </div>
+        </div>
+
+        <div class="calc-result" id="calc-result" data-state="idle" aria-live="polite">
+          <div class="calc-result-top">
+            <span class="calc-badge" id="calc-badge">단가 비교</span>
+            <span class="calc-save" id="calc-save"></span>
+          </div>
+          <div class="calc-lines">
+            <div class="calc-line" id="calc-line-a">
+              <div class="cl-head"><span class="cl-tag a" aria-hidden="true">A</span><span class="cl-name" id="calc-a-label">쿠팡</span><span class="cl-unit" id="calc-a-unit">—</span></div>
+              <div class="cl-sub" id="calc-a-total"></div>
+            </div>
+            <div class="calc-line" id="calc-line-b">
+              <div class="cl-head"><span class="cl-tag b" aria-hidden="true">B</span><span class="cl-name" id="calc-b-label">네이버</span><span class="cl-unit" id="calc-b-unit">—</span></div>
+              <div class="cl-sub" id="calc-b-total"></div>
+            </div>
+          </div>
+          <p class="calc-msg" id="calc-msg">가격과 용량/수량을 입력하면 버튼 없이 바로 비교합니다. (0보다 큰 숫자)</p>
+        </div>
+
+        <div class="calc-actions">
+          <button type="button" class="calc-btn calc-btn-example" id="calc-example">예시 채우기(화장지 30롤)</button>
+          <button type="button" class="calc-btn" id="calc-reset">초기화</button>
+          <button type="button" class="calc-btn calc-btn-search" id="calc-search">쿠팡에서 더 싼 상품 검색하기</button>
+        </div>
+        <p class="calc-hint">가격은 입력한 상품의 총 가격(배송비 별도)이고, × 개수는 용량·수량에만 곱합니다. 예: 1롤 27m × 30롤 = 810m. 입력 즉시 계산됩니다.</p>
+      </div>
+    </section>
+
     <main>
       <section class="best" id="best" aria-label="오늘의 최대 절약"></section>
       <section class="stats" id="stats" aria-live="polite"></section>
@@ -76,6 +147,7 @@
     </footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="calc.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
