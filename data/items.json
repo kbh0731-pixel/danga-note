@@ -1,11 +1,11 @@
 {
   "meta": {
     "service_name": "단가 비교 노트 (가칭)",
-    "updated_at": "2027-01-01T21:28:16+09:00",
-    "updated_label": "2027-01-01 21:28 (KST)",
+    "updated_at": "2027-01-02T03:10:18+09:00",
+    "updated_label": "2027-01-02 03:10 (KST)",
     "image_notice": "상품 이미지는 이해를 돕기 위한 대표(생성) 이미지입니다. 실제 판매 상품과 패키지·디자인이 다를 수 있습니다.",
     "price_rule": "단가는 배송비를 포함한 실결제가(상품가+배송비)를 총 용량·수량으로 나눠 계산했습니다. 쿠폰·카드할인·와우/멤버십 회원가는 넣지 않았습니다.",
-    "disclaimer": "가격과 배송비는 확인 시점 기준이며 수시로 변동됩니다. 구매 전 판매처 화면에서 최종 금액을 확인하세요. 쿠팡 가격은 2027-01-01 저녁 쿠팡 직접 접근이 차단되어 공개 가격 추적 사이트(쿠알 등)로 확인했고, 네이버는 검색 '네이버 가격비교' 영역의 비광고 최저가로 확인해 각 카드에 출처와 확인 시각을 적었습니다. 네이버가 따로 표시하는 '배송비포함 혜택가'는 멤버십 혜택이 섞여 기준(상품가+배송비)과 달라 사용하지 않았습니다.",
+    "disclaimer": "가격과 배송비는 확인 시점 기준이며 수시로 변동됩니다. 구매 전 판매처 화면에서 최종 금액을 확인하세요. 쿠팡 가격은 쿠팡 직접 접근이 차단되어 공개 가격 추적 사이트(쿠알 등)로 확인했고, 네이버는 검색 '네이버 가격비교' 영역의 비광고 최저가로 확인해 각 카드에 출처와 확인 시각을 적었습니다. 네이버가 따로 표시하는 '배송비포함 혜택가'는 멤버십 혜택이 섞여 기준(상품가+배송비)과 달라 사용하지 않았습니다.",
     "affiliate_status": "파트너스 링크 연결 예정",
     "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
   },
@@ -80,168 +80,6 @@
         "checked_at": "2027-01-01 20:15",
         "source_url": "https://search.naver.com/search.naver?query=%EC%B9%A0%EC%84%B1%EC%82%AC%EC%9D%B4%EB%8B%A4%20355ml%2024%EC%BA%94",
         "source_note": "네이버 가격비교 최저 11,280원+배송비 3,000원. 롯데칠성 공식 스토어 17,410원(무료배송) 별도"
-      }
-    },
-    {
-      "id": "wet-wipes",
-      "category": "care",
-      "title": "물티슈 100매×10팩 (캡형 기준)",
-      "short": "물티슈 100매×10",
-      "image": "images/wipes.webp",
-      "total": 1000,
-      "unit_base": "ea",
-      "unit_size": 1,
-      "unit_label": "1매당",
-      "coupang": {
-        "name": "코멧 오리지널 유아용 아기물티슈 캡형, 50g×100매×10개 (로켓배송)",
-        "price": 10890,
-        "shipping": 0,
-        "checked_at": "2027-01-01 15:16",
-        "source_url": "https://kkultime.co.kr/p/W9tOmEMD1MQ3vf18gjUP2w",
-        "source_note": "꿀타임 2027-01-01 15:16 확인 기준. 와우회원가는 9,890원으로 표시"
-      },
-      "naver": {
-        "name": "시치미 쓱 데일리 물티슈 캡형 100매×10개 (가격비교 최저·비광고)",
-        "price": 11900,
-        "shipping": 0,
-        "checked_at": "2027-01-01 20:14",
-        "source_url": "https://search.naver.com/search.naver?query=%EB%AC%BC%ED%8B%B0%EC%8A%88%20100%EB%A7%A4%2010%ED%8C%A9",
-        "source_note": "광고 상품(아망아망 베이직 8,300원 무료배송)은 제외한 최저 표시가 기준. 노브랜드 도톰한 물티슈는 8,590원+배송비 7,900원"
-      }
-    },
-    {
-      "id": "kleenex-30",
-      "category": "care",
-      "title": "크리넥스 데코앤소프트 3겹 27m×30롤",
-      "short": "화장지 27m×30롤",
-      "image": "images/tissue.webp",
-      "total": 810,
-      "unit_base": "m",
-      "unit_size": 10,
-      "unit_label": "10m당",
-      "coupang": {
-        "name": "크리넥스 데코 앤 소프트 화장지 3겹, 27m×30롤×1개 (로켓배송)",
-        "price": 21570,
-        "shipping": 0,
-        "checked_at": "2027-01-01 20:01",
-        "source_url": "https://kkultime.co.kr/p/PzHRad6mjAVT71dC-J2Fjg",
-        "source_note": "꿀타임 2027-01-01 20:01 기준(10m당 266원). 역대 최저 19,070원(2026-11-09)"
-      },
-      "naver": {
-        "name": "유한킴벌리 크리넥스 데코앤소프트 화장지 3겹 27m, 30롤, 1팩",
-        "price": 15340,
-        "shipping": 3000,
-        "checked_at": "2027-01-01 20:25",
-        "source_url": "https://search.naver.com/search.naver?query=%ED%81%AC%EB%A6%AC%EB%84%A5%EC%8A%A4%20%EB%8D%B0%EC%BD%94%EC%95%A4%EC%86%8C%ED%94%84%ED%8A%B8%2030%EB%A1%A4%2027m",
-        "source_note": "네이버 가격비교 최저 15,340원+배송비 3,000원(판매처 139곳 집계)"
-      }
-    },
-    {
-      "id": "pril-dish",
-      "category": "care",
-      "title": "프릴 베이킹소다 주방세제 리필 1L×3개",
-      "short": "주방세제 1L×3",
-      "image": "images/dishsoap.webp",
-      "total": 3000,
-      "unit_base": "ml",
-      "unit_size": 100,
-      "unit_label": "100ml당",
-      "coupang": {
-        "name": "프릴 시크릿 오브 베이킹소다 주방세제 그린허브향 리필, 1L, 3개 (로켓배송)",
-        "price": 12720,
-        "shipping": 0,
-        "checked_at": "2026-12-27 (lowchart 관측)",
-        "source_url": "https://www.lowchart.com/8414440556-17396933711",
-        "source_note": "로우차트 2026-12-27 기준 12,720원(100ml당 424원). 같은 라인 퓨어레몬향은 13,470원(12-24 기준)으로 향에 따라 가격이 다름"
-      },
-      "naver": {
-        "name": "헨켈 프릴 베이킹소다 주방세제 리필 1L×3개 (가격비교 최저)",
-        "price": 13020,
-        "shipping": 3000,
-        "checked_at": "2027-01-01 20:16",
-        "source_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%EB%B0%A9%EC%84%B8%EC%A0%9C%201L",
-        "source_note": "네이버 가격비교 최저 13,020원+배송비 3,000원. 향(레몬·와일드베리 등)이 쿠팡 상품과 다를 수 있음. 헨켈 공식몰 쿠폰가 18,900원(무료배송) 별도"
-      }
-    },
-    {
-      "id": "hetbahn-24",
-      "category": "kitchen",
-      "title": "햇반 210g×24개",
-      "short": "즉석밥 210g×24",
-      "image": "images/rice.webp",
-      "total": 5040,
-      "unit_base": "g",
-      "unit_size": 100,
-      "unit_label": "100g당",
-      "coupang": {
-        "name": "햇반 백미밥, 210g×24개 (로켓프레시)",
-        "price": 26600,
-        "shipping": 0,
-        "checked_at": "2026-12-30 15:02",
-        "source_url": "https://kkultime.co.kr/p/aJhIqwkZIQPqNR5neXMA8Q",
-        "source_note": "꿀타임 마지막 확인 2026-12-30 15:02(100g당 528원). 1/1 기준 재확인 필요"
-      },
-      "naver": {
-        "name": "CJ제일제당 햇반 윤기가득쌀밥 210g×24개 (가격비교 최저)",
-        "price": 23900,
-        "shipping": 3000,
-        "checked_at": "2027-01-01 20:22",
-        "source_url": "https://search.naver.com/search.naver?query=%ED%96%87%EB%B0%98%20210g%2024%EA%B0%9C",
-        "source_note": "네이버 가격비교 최저 23,900원+배송비 3,000원(=26,900원). 네이버가 함께 표시한 '배송비포함 혜택가'는 25,370원(멤버십 혜택 반영). CJ제일제당 공식몰 27,900원(무료배송) 별도. 쿠팡 상품은 '백미밥', 네이버 최저는 '윤기가득쌀밥'으로 라인업이 다름"
-      }
-    },
-    {
-      "id": "shinramyun-30",
-      "category": "kitchen",
-      "title": "농심 신라면 120g×30개",
-      "short": "신라면 120g×30",
-      "image": "images/ramen.webp",
-      "total": 30,
-      "unit_base": "ea",
-      "unit_size": 1,
-      "unit_label": "1개당",
-      "coupang": {
-        "name": "가격 추적 사이트 값이 서로 엇갈려 실측 확인 필요",
-        "price": null,
-        "shipping": null,
-        "checked_at": null,
-        "source_url": "https://www.coupang.com/",
-        "source_note": "2027-01-01 21:20 재확인: 쿠팡 검색 페이지 직접 접근은 여전히 차단되어 있고, 쿠알(coual.com/products/p-qf1oe1)에 '신라면 120g, 30개' 22,280원(일반배송·로켓배송 아님)이 01.01 기준으로 기록돼 있음. 일반배송 상품은 배송비가 별도로 붙을 수 있어 배송비 포함 실결제가를 확정할 수 없으므로 비교에서 제외하고 '실측 확인 필요'로 유지함. 참고 추적값: 19,900원(로우차트 12-02)·21,000원(다나와 12-31)·28,520원(타이밍)."
-      },
-      "naver": {
-        "name": "농심 신라면 120g 30개 1박스 (네이버플러스 스토어, 서진이아빠)",
-        "price": 22750,
-        "shipping": 0,
-        "checked_at": "2027-01-01 20:23",
-        "source_url": "https://search.naver.com/search.naver?query=%EC%8B%A0%EB%9D%BC%EB%A9%B4%20120g%2030%EA%B0%9C",
-        "source_note": "네이버플러스 스토어 무료배송 단일 판매처 기준. 네이버 가격비교 최저 표시는 19,420원+배송비 8,910원인데 네이버가 따로 표시한 '배송비포함 혜택가'는 22,280원으로 계산이 맞지 않아 비교에서 제외함. 다른 판매처: 20,290원(쿠폰가)+배송비 3,900원, 디케이스토아 23,980원(무료배송)"
-      }
-    },
-    {
-      "id": "maxim-100",
-      "category": "kitchen",
-      "title": "맥심 모카골드 마일드 12g×100개입",
-      "short": "커피믹스 100개입",
-      "image": "images/coffee.webp",
-      "total": 100,
-      "unit_base": "ea",
-      "unit_size": 1,
-      "unit_label": "1개당",
-      "coupang": {
-        "name": "맥심 모카골드 마일드 커피믹스, 12g×100개입×1박스 (로켓배송)",
-        "price": 16100,
-        "shipping": 0,
-        "checked_at": "2027-01-01 17:02",
-        "source_url": "https://kkultime.co.kr/p/fyLCst92tg8xslDznR7tKg",
-        "source_note": "꿀타임 2027-01-01 17:02 기준. 쿠알·하우머치도 같은 가격 표시. 역대 최저 14,680원(2026-11-23)"
-      },
-      "naver": {
-        "name": "맥심 모카골드 커피믹스 마일드, 100개입, 1개 (동서식품 공식 브랜드스토어)",
-        "price": 19680,
-        "shipping": 3000,
-        "checked_at": "2027-01-01 20:21",
-        "source_url": "https://search.naver.com/search.naver?query=%EB%A7%A5%EC%8B%AC%20%EB%AA%A8%EC%B9%B4%EA%B3%A8%EB%93%9C%20%EB%A7%88%EC%9D%BC%EB%93%9C%20100%EA%B0%9C%EC%9E%85",
-        "source_note": "이 검색어로는 네이버 '가격비교' 최저가 카드가 뜨지 않아 공식 브랜드스토어(19,680원+배송비 3,000원) 기준. 광고 상품 리테일닷컴 18,600원+배송비 3,000원"
       }
     },
     {
@@ -377,6 +215,114 @@
         "checked_at": "2027-01-01 21:26",
         "source_url": "https://search.naver.com/search.naver?query=%ED%8F%AC%EC%B9%B4%EB%A6%AC%EC%8A%A4%EC%9B%A8%ED%8A%B8+500ml+20%EA%B0%9C",
         "source_note": "네이버 가격비교 통합 최저 카드(판매처 2,170곳). 20,560원+배송비 3,500원=24,060원으로 계산. 네이버 표시 '배송비포함 혜택가 22,460원'은 멤버십 반영가라 제외"
+      }
+    },
+    {
+      "id": "gotmilk-24",
+      "category": "drink",
+      "title": "갓밀크 멸균우유 1L×24개",
+      "short": "멸균우유 1L×24",
+      "image": "images/milk.webp",
+      "total": 24000,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "갓밀크 멸균우유, 1L, 24개 (로켓배송)",
+        "price": 36000,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:05",
+        "source_url": "https://coual.com/products/p-qeu6rz",
+        "source_note": "쿠알 로켓배송 추적 상품. 쿠알 페이지 표시 01.01 PM 05:55 기준 36,000원(30일 최저가 달성)"
+      },
+      "naver": {
+        "name": "갓밀크 멸균우유 1L, 24개 (가격비교 최저)",
+        "price": 36000,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:09",
+        "source_url": "https://search.naver.com/search.naver?query=%EA%B0%93%EB%B0%80%ED%81%AC+%EB%A9%B8%EA%B7%A0%EC%9A%B0%EC%9C%A0+1L+24%EA%B0%9C",
+        "source_note": "네이버 가격비교 통합 최저 카드(판매처 207곳). 36,000원 배송비 무료(100ml당 150원)"
+      }
+    },
+    {
+      "id": "wet-wipes",
+      "category": "care",
+      "title": "물티슈 100매×10팩 (캡형 기준)",
+      "short": "물티슈 100매×10",
+      "image": "images/wipes.webp",
+      "total": 1000,
+      "unit_base": "ea",
+      "unit_size": 1,
+      "unit_label": "1매당",
+      "coupang": {
+        "name": "코멧 오리지널 유아용 아기물티슈 캡형, 50g×100매×10개 (로켓배송)",
+        "price": 10890,
+        "shipping": 0,
+        "checked_at": "2027-01-01 15:16",
+        "source_url": "https://kkultime.co.kr/p/W9tOmEMD1MQ3vf18gjUP2w",
+        "source_note": "꿀타임 2027-01-01 15:16 확인 기준. 와우회원가는 9,890원으로 표시"
+      },
+      "naver": {
+        "name": "시치미 쓱 데일리 물티슈 캡형 100매×10개 (가격비교 최저·비광고)",
+        "price": 11900,
+        "shipping": 0,
+        "checked_at": "2027-01-01 20:14",
+        "source_url": "https://search.naver.com/search.naver?query=%EB%AC%BC%ED%8B%B0%EC%8A%88%20100%EB%A7%A4%2010%ED%8C%A9",
+        "source_note": "광고 상품(아망아망 베이직 8,300원 무료배송)은 제외한 최저 표시가 기준. 노브랜드 도톰한 물티슈는 8,590원+배송비 7,900원"
+      }
+    },
+    {
+      "id": "kleenex-30",
+      "category": "care",
+      "title": "크리넥스 데코앤소프트 3겹 27m×30롤",
+      "short": "화장지 27m×30롤",
+      "image": "images/tissue.webp",
+      "total": 810,
+      "unit_base": "m",
+      "unit_size": 10,
+      "unit_label": "10m당",
+      "coupang": {
+        "name": "크리넥스 데코 앤 소프트 화장지 3겹, 27m×30롤×1개 (로켓배송)",
+        "price": 21570,
+        "shipping": 0,
+        "checked_at": "2027-01-01 20:01",
+        "source_url": "https://kkultime.co.kr/p/PzHRad6mjAVT71dC-J2Fjg",
+        "source_note": "꿀타임 2027-01-01 20:01 기준(10m당 266원). 역대 최저 19,070원(2026-11-09)"
+      },
+      "naver": {
+        "name": "유한킴벌리 크리넥스 데코앤소프트 화장지 3겹 27m, 30롤, 1팩",
+        "price": 15340,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:25",
+        "source_url": "https://search.naver.com/search.naver?query=%ED%81%AC%EB%A6%AC%EB%84%A5%EC%8A%A4%20%EB%8D%B0%EC%BD%94%EC%95%A4%EC%86%8C%ED%94%84%ED%8A%B8%2030%EB%A1%A4%2027m",
+        "source_note": "네이버 가격비교 최저 15,340원+배송비 3,000원(판매처 139곳 집계)"
+      }
+    },
+    {
+      "id": "pril-dish",
+      "category": "care",
+      "title": "프릴 베이킹소다 주방세제 리필 1L×3개",
+      "short": "주방세제 1L×3",
+      "image": "images/dishsoap.webp",
+      "total": 3000,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "프릴 시크릿 오브 베이킹소다 주방세제 그린허브향 리필, 1L, 3개 (로켓배송)",
+        "price": 12720,
+        "shipping": 0,
+        "checked_at": "2026-12-27 (lowchart 관측)",
+        "source_url": "https://www.lowchart.com/8414440556-17396933711",
+        "source_note": "로우차트 2026-12-27 기준 12,720원(100ml당 424원). 같은 라인 퓨어레몬향은 13,470원(12-24 기준)으로 향에 따라 가격이 다름"
+      },
+      "naver": {
+        "name": "헨켈 프릴 베이킹소다 주방세제 리필 1L×3개 (가격비교 최저)",
+        "price": 13020,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:16",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%EB%B0%A9%EC%84%B8%EC%A0%9C%201L",
+        "source_note": "네이버 가격비교 최저 13,020원+배송비 3,000원. 향(레몬·와일드베리 등)이 쿠팡 상품과 다를 수 있음. 헨켈 공식몰 쿠폰가 18,900원(무료배송) 별도"
       }
     },
     {
@@ -542,6 +488,249 @@
       }
     },
     {
+      "id": "miseenscene-shampoo",
+      "category": "care",
+      "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸 680ml",
+      "short": "미쟝센 샴푸 680ml",
+      "image": "images/shampoo.webp",
+      "total": 680,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "미쟝센 퍼펙트 오리지널 세럼 샴푸, 680ml, 1개 (로켓배송)",
+        "price": 8530,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:05",
+        "source_url": "https://coual.com/products/p-qf2y22",
+        "source_note": "쿠알 로켓배송 추적 상품. 쿠알 페이지 표시 01.01 PM 06:27 기준 8,530원(30일 최저가 달성, 기준가 15,000원)"
+      },
+      "naver": {
+        "name": "미쟝센 퍼펙트 오리지널 세럼 샴푸 플로럴프루티향, 680ml, 1개 (가격비교 최저)",
+        "price": 5990,
+        "shipping": 4500,
+        "checked_at": "2027-01-02 03:08",
+        "source_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EC%9F%9D%EC%84%BC+%ED%8D%BC%ED%8E%99%ED%8A%B8+%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90+%EC%84%B8%EB%9F%BC+%EC%83%B4%ED%91%B8+680ml",
+        "source_note": "네이버 가격비교 통합 최저 카드(판매처 283곳). 5,990원+배송비 4,500원=10,490원으로 계산. 네이버가 함께 표시한 '배송비포함 혜택가 9,490원'은 멤버십 반영가라 제외"
+      }
+    },
+    {
+      "id": "onbody-bodywash",
+      "category": "care",
+      "title": "온더바디 해피 브리즈 퍼퓸 바디워시 900g×2개",
+      "short": "온더바디 바디워시 900g×2",
+      "image": "images/bodywash.webp",
+      "total": 1800,
+      "unit_base": "g",
+      "unit_size": 100,
+      "unit_label": "100g당",
+      "coupang": {
+        "name": "온더바디 퍼퓸 바디워시 해피 브리즈, 900g, 2개 (로켓배송)",
+        "price": 14200,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:05",
+        "source_url": "https://coual.com/products/p-qf1b61",
+        "source_note": "쿠알 로켓배송 추적 상품. 쿠알 페이지 표시 12.31 PM 05:37 기준 14,200원(30일 최저가 달성)"
+      },
+      "naver": {
+        "name": "온더바디 해피 브리즈 퍼퓸 바디워시 플로럴향, 900ml, 2개 (가격비교 최저)",
+        "price": 15190,
+        "shipping": 3000,
+        "checked_at": "2027-01-02 03:08",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%98%A8%EB%8D%94%EB%B0%94%EB%94%94+%ED%8D%BC%ED%93%B8+%EB%B0%94%EB%94%94%EC%9B%8C%EC%8B%9C+%ED%95%B4%ED%94%BC+%EB%B8%8C%EB%A6%AC%EC%A6%88+900g+2%EA%B0%9C",
+        "source_note": "네이버 가격비교 통합 최저 카드(판매처 61곳). 15,190원+배송비 3,000원=18,190원으로 계산. 네이버 카드의 용량 표기는 900ml로, 쿠팡의 900g 표기와 같은 제품"
+      }
+    },
+    {
+      "id": "aekkeukkae-handwash",
+      "category": "care",
+      "title": "아이깨끗해 순 파우더향 핸드워시 리필 450ml×3",
+      "short": "핸드워시 리필 450×3",
+      "image": "images/handwash.webp",
+      "total": 1350,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "아이깨끗해 핸드워시 순 파우더향 리필용, 450ml, 3개 (로켓배송)",
+        "price": 9910,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:05",
+        "source_url": "https://coual.com/products/p-qf3lzc",
+        "source_note": "쿠알 로켓배송 추적 상품. 쿠알 페이지 표시 01.01 PM 06:18 기준 9,910원(30일 최저가 달성)"
+      },
+      "naver": {
+        "name": "라이온 아이깨끗해 핸드워시 순 거품 리필 파우더향, 450ml(리필), 3개 (가격비교 최저)",
+        "price": 11880,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:08",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%95%84%EC%9D%B4%EA%B9%A8%EB%81%97%ED%95%B4+%ED%95%B8%EB%93%9C%EC%9B%8C%EC%8B%9C+%EC%88%9C+%ED%8C%8C%EC%9A%B0%EB%8D%94%ED%96%A5+%EB%A6%AC%ED%95%84+450ml+3%EA%B0%9C",
+        "source_note": "네이버 가격비교 통합 최저 카드(판매처 552곳). 11,880원 배송비 무료(100ml당 880원)"
+      }
+    },
+    {
+      "id": "oralb-toothbrush",
+      "category": "care",
+      "title": "오랄비 크로스액션 칫솔 6개입×2묶음",
+      "short": "오랄비 칫솔 6입×2",
+      "image": "images/toothbrush.webp",
+      "total": 12,
+      "unit_base": "ea",
+      "unit_size": 1,
+      "unit_label": "1개당",
+      "coupang": {
+        "name": "오랄비 크로스액션 탁월한 세정력 칫솔, 6개입, 2개 (로켓배송)",
+        "price": 15990,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:05",
+        "source_url": "https://coual.com/products/p-qf15i2",
+        "source_note": "쿠알 로켓배송 추적 상품. 쿠알 페이지 표시 12.25 PM 05:22 기준 15,990원(30일 최저가 달성, 기준가 28,500원). 쿠알의 마지막 실제 기록이 12.25로 다른 품목보다 오래되어 가격이 바뀌었을 수 있음"
+      },
+      "naver": {
+        "name": "P&G 오랄비 크로스액션 프로엑스퍼트 칫솔 6개입, 2개 (가격비교 최저)",
+        "price": 16950,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:09",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%98%A4%EB%9E%84%EB%B9%84+%ED%81%AC%EB%A1%9C%EC%8A%A4%EC%95%A1%EC%85%98+%ED%83%81%EC%9B%94%ED%95%9C+%EC%84%B8%EC%A0%95%EB%A0%A5+%EC%B9%AB%EC%86%94+6%EA%B0%9C%EC%9E%85+2%EA%B0%9C",
+        "source_note": "네이버 가격비교 통합 최저 카드(판매처 10곳). 16,950원 배송비 무료(1개당 1,413원). 같은 검색의 다른 판매처 카드는 32,270~35,600원으로 표시돼 판매처별 차이가 큼"
+      }
+    },
+    {
+      "id": "energizer-aa",
+      "category": "care",
+      "title": "에너자이저 알카라인 맥스 AA 건전지 16개입",
+      "short": "AA 건전지 16개입",
+      "image": "images/battery.webp",
+      "total": 16,
+      "unit_base": "ea",
+      "unit_size": 1,
+      "unit_label": "1개당",
+      "coupang": {
+        "name": "에너자이저 알카라인 맥스 AA 건전지, 16개입, 1개 (로켓배송)",
+        "price": 9390,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:05",
+        "source_url": "https://coual.com/products/p-qf3x7o",
+        "source_note": "쿠알 로켓배송 추적 상품. 쿠알 페이지 표시 01.01 PM 06:17 기준 9,390원(30일 최저가 달성)"
+      },
+      "naver": {
+        "name": "에너자이저 알카라인 맥스 건전지 AA 12+4 16개입, 1개 (가격비교 최저)",
+        "price": 8090,
+        "shipping": 3000,
+        "checked_at": "2027-01-02 03:09",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%97%90%EB%84%88%EC%9E%90%EC%9D%B4%EC%A0%80+%EC%95%8C%EC%B9%B4%EB%9D%BC%EC%9D%B8+%EB%A7%A5%EC%8A%A4+AA+%EA%B1%B4%EC%A0%84%EC%A7%80+16%EA%B0%9C%EC%9E%85",
+        "source_note": "네이버 가격비교 통합 최저 카드(판매처 374곳). 8,090원+배송비 3,000원=11,090원으로 계산. 네이버 표시 '배송비포함 혜택가 10,590원'은 멤버십 반영가라 제외"
+      }
+    },
+    {
+      "id": "febreze-370",
+      "category": "care",
+      "title": "페브리즈 항균플러스 섬유탈취제 370ml×2",
+      "short": "페브리즈 370ml×2",
+      "image": "images/febreeze.webp",
+      "total": 740,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "페브리즈 항균플러스 섬유탈취제 깨끗한향 본품, 370ml, 2개 (로켓배송)",
+        "price": 10660,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:05",
+        "source_url": "https://coual.com/products/p-qfe7p6",
+        "source_note": "쿠알 로켓배송 추적 상품. 쿠알 페이지 표시 01.01 PM 06:16 기준 10,660원(30일 최저가 달성, 기준가 17,800원)"
+      },
+      "naver": {
+        "name": "페브리즈 섬유탈취제 항균 플러스 깨끗한향, 370ml, 2개 (가격비교 최저)",
+        "price": 10480,
+        "shipping": 4000,
+        "checked_at": "2027-01-02 03:09",
+        "source_url": "https://search.naver.com/search.naver?query=%ED%8E%98%EB%B8%8C%EB%A6%AC%EC%A6%88+%ED%95%AD%EA%B7%A0%ED%94%8C%EB%9F%AC%EC%8A%A4+%EC%84%AC%EC%9C%A0%ED%83%88%EC%B7%A8%EC%A0%9C+%EA%B9%A8%EB%81%97%ED%95%9C%ED%96%A5+370ml+2%EA%B0%9C",
+        "source_note": "네이버 가격비교 통합 최저 카드(판매처 754곳). 10,480원+배송비 4,000원=14,480원으로 계산. 네이버 표시 '배송비포함 혜택가 12,970원'은 멤버십 반영가라 제외"
+      }
+    },
+    {
+      "id": "hetbahn-24",
+      "category": "kitchen",
+      "title": "햇반 210g×24개",
+      "short": "즉석밥 210g×24",
+      "image": "images/rice.webp",
+      "total": 5040,
+      "unit_base": "g",
+      "unit_size": 100,
+      "unit_label": "100g당",
+      "coupang": {
+        "name": "햇반 백미밥, 210g×24개 (로켓프레시)",
+        "price": 26600,
+        "shipping": 0,
+        "checked_at": "2026-12-30 15:02",
+        "source_url": "https://kkultime.co.kr/p/aJhIqwkZIQPqNR5neXMA8Q",
+        "source_note": "꿀타임 마지막 확인 2026-12-30 15:02(100g당 528원). 1/1 기준 재확인 필요"
+      },
+      "naver": {
+        "name": "CJ제일제당 햇반 윤기가득쌀밥 210g×24개 (가격비교 최저)",
+        "price": 23900,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:22",
+        "source_url": "https://search.naver.com/search.naver?query=%ED%96%87%EB%B0%98%20210g%2024%EA%B0%9C",
+        "source_note": "네이버 가격비교 최저 23,900원+배송비 3,000원(=26,900원). 네이버가 함께 표시한 '배송비포함 혜택가'는 25,370원(멤버십 혜택 반영). CJ제일제당 공식몰 27,900원(무료배송) 별도. 쿠팡 상품은 '백미밥', 네이버 최저는 '윤기가득쌀밥'으로 라인업이 다름"
+      }
+    },
+    {
+      "id": "shinramyun-30",
+      "category": "kitchen",
+      "title": "농심 신라면 120g×30개",
+      "short": "신라면 120g×30",
+      "image": "images/ramen.webp",
+      "total": 30,
+      "unit_base": "ea",
+      "unit_size": 1,
+      "unit_label": "1개당",
+      "coupang": {
+        "name": "가격 추적 사이트 값이 서로 엇갈려 실측 확인 필요",
+        "price": null,
+        "shipping": null,
+        "checked_at": null,
+        "source_url": "https://www.coupang.com/",
+        "source_note": "2027-01-01 21:20 재확인: 쿠팡 검색 페이지 직접 접근은 여전히 차단되어 있고, 쿠알(coual.com/products/p-qf1oe1)에 '신라면 120g, 30개' 22,280원(일반배송·로켓배송 아님)이 01.01 기준으로 기록돼 있음. 일반배송 상품은 배송비가 별도로 붙을 수 있어 배송비 포함 실결제가를 확정할 수 없으므로 비교에서 제외하고 '실측 확인 필요'로 유지함. 참고 추적값: 19,900원(로우차트 12-02)·21,000원(다나와 12-31)·28,520원(타이밍)."
+      },
+      "naver": {
+        "name": "농심 신라면 120g 30개 1박스 (네이버플러스 스토어, 서진이아빠)",
+        "price": 22750,
+        "shipping": 0,
+        "checked_at": "2027-01-01 20:23",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%8B%A0%EB%9D%BC%EB%A9%B4%20120g%2030%EA%B0%9C",
+        "source_note": "네이버플러스 스토어 무료배송 단일 판매처 기준. 네이버 가격비교 최저 표시는 19,420원+배송비 8,910원인데 네이버가 따로 표시한 '배송비포함 혜택가'는 22,280원으로 계산이 맞지 않아 비교에서 제외함. 다른 판매처: 20,290원(쿠폰가)+배송비 3,900원, 디케이스토아 23,980원(무료배송)"
+      }
+    },
+    {
+      "id": "maxim-100",
+      "category": "kitchen",
+      "title": "맥심 모카골드 마일드 12g×100개입",
+      "short": "커피믹스 100개입",
+      "image": "images/coffee.webp",
+      "total": 100,
+      "unit_base": "ea",
+      "unit_size": 1,
+      "unit_label": "1개당",
+      "coupang": {
+        "name": "맥심 모카골드 마일드 커피믹스, 12g×100개입×1박스 (로켓배송)",
+        "price": 16100,
+        "shipping": 0,
+        "checked_at": "2027-01-01 17:02",
+        "source_url": "https://kkultime.co.kr/p/fyLCst92tg8xslDznR7tKg",
+        "source_note": "꿀타임 2027-01-01 17:02 기준. 쿠알·하우머치도 같은 가격 표시. 역대 최저 14,680원(2026-11-23)"
+      },
+      "naver": {
+        "name": "맥심 모카골드 커피믹스 마일드, 100개입, 1개 (동서식품 공식 브랜드스토어)",
+        "price": 19680,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:21",
+        "source_url": "https://search.naver.com/search.naver?query=%EB%A7%A5%EC%8B%AC%20%EB%AA%A8%EC%B9%B4%EA%B3%A8%EB%93%9C%20%EB%A7%88%EC%9D%BC%EB%93%9C%20100%EA%B0%9C%EC%9E%85",
+        "source_note": "이 검색어로는 네이버 '가격비교' 최저가 카드가 뜨지 않아 공식 브랜드스토어(19,680원+배송비 3,000원) 기준. 광고 상품 리테일닷컴 18,600원+배송비 3,000원"
+      }
+    },
+    {
       "id": "spam-12",
       "category": "kitchen",
       "title": "CJ 스팸 클래식 200g×12캔",
@@ -674,6 +863,33 @@
         "checked_at": "2027-01-01 21:30",
         "source_url": "https://search.naver.com/search.naver?query=%EC%98%A4%EB%9A%9C%EA%B8%B0+%EC%A7%84%EB%9D%BC%EB%A9%B4+%EB%A7%A4%EC%9A%B4%EB%A7%9B+120g+40%EA%B0%9C",
         "source_note": "네이버 가격비교 통합 최저 카드(판매처 4,027곳). 19,530원+배송비 4,000원=23,530원으로 계산(네이버 표시 100g당 407원은 배송비 미포함 기준)"
+      }
+    },
+    {
+      "id": "baeksul-sesameoil",
+      "category": "kitchen",
+      "title": "백설 고소함 가득 참기름 500ml",
+      "short": "백설 참기름 500ml",
+      "image": "images/sesameoil.webp",
+      "total": 500,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "백설 고소함 가득 참기름, 500ml, 1개 (로켓배송)",
+        "price": 6570,
+        "shipping": 0,
+        "checked_at": "2027-01-02 03:05",
+        "source_url": "https://coual.com/products/p-qf1yvx",
+        "source_note": "쿠알 로켓배송 추적 상품. 쿠알 페이지 표시 01.02 AM 03:03 기준 6,570원(30일 최저가 달성)"
+      },
+      "naver": {
+        "name": "CJ제일제당 백설 고소함가득 참기름 500ml, 1개 (가격비교 최저)",
+        "price": 7280,
+        "shipping": 1500,
+        "checked_at": "2027-01-02 03:09",
+        "source_url": "https://search.naver.com/search.naver?query=%EB%B0%B1%EC%84%A4+%EA%B3%A0%EC%86%8C%ED%95%A8+%EA%B0%80%EB%93%9D+%EC%B0%B8%EA%B8%B0%EB%A6%84+500ml+1%EA%B0%9C",
+        "source_note": "네이버 가격비교 통합 최저 카드(판매처 492곳). 7,280원+배송비 1,500원=8,780원으로 계산"
       }
     }
   ]

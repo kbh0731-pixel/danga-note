@@ -1,5 +1,5 @@
-// 오프라인에서도 마지막으로 받은 데이터를 보여 주기 위한 최소 서비스워커 (v6)
-var CACHE = "unit-price-v6";
+// 오프라인에서도 마지막으로 받은 데이터를 보여 주기 위한 최소 서비스워커 (v7)
+var CACHE = "unit-price-v7";
 var ASSETS = [
   "./", "./index.html", "./style.css", "./calc.js", "./app.js", "./manifest.json", "./data/items.json",
   "./images/water.webp", "./images/cider.webp", "./images/wipes.webp", "./images/tissue.webp",
@@ -7,7 +7,9 @@ var ASSETS = [
   "./images/cola.webp", "./images/barley.webp", "./images/kanu.webp", "./images/almond.webp",
   "./images/pocari.webp", "./images/downy.webp", "./images/rique.webp", "./images/perio.webp",
   "./images/kitchentowel.webp", "./images/bidetwipes.webp", "./images/scrubber.webp", "./images/spam.webp",
-  "./images/tuna.webp", "./images/canolaoil.webp", "./images/zipperbag.webp", "./images/jinramen.webp"
+  "./images/tuna.webp", "./images/canolaoil.webp", "./images/zipperbag.webp", "./images/jinramen.webp",
+  "./images/shampoo.webp", "./images/bodywash.webp", "./images/handwash.webp", "./images/toothbrush.webp",
+  "./images/battery.webp", "./images/febreeze.webp", "./images/milk.webp", "./images/sesameoil.webp"
 ];
 
 self.addEventListener("install", function (event) {
