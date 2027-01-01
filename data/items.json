@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "service_name": "단가 비교 노트 (가칭)",
+    "updated_at": "2027-01-01T20:35:00+09:00",
+    "updated_label": "2027-01-01 20:35 (KST)",
+    "price_rule": "단가는 배송비를 포함한 실결제가(상품가+배송비)를 총 용량·수량으로 나눠 계산했습니다. 쿠폰·카드할인·와우/멤버십 회원가는 넣지 않았습니다.",
+    "disclaimer": "가격과 배송비는 확인 시점 기준이며 수시로 변동됩니다. 구매 전 판매처 화면에서 최종 금액을 확인하세요. 쿠팡 가격은 2027-01-01 20시경 쿠팡 직접 접근이 차단되어 공개 가격 추적 사이트로 확인했고, 각 카드에 출처와 확인 시각을 적었습니다.",
+    "affiliate_status": "파트너스 링크 연결 예정",
+    "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  },
+  "categories": [
+    { "id": "all", "label": "전체" },
+    { "id": "drink", "label": "생수·음료" },
+    { "id": "care", "label": "세제·위생" },
+    { "id": "kitchen", "label": "주방·식료품" }
+  ],
+  "items": [
+    {
+      "id": "samyang-water",
+      "category": "drink",
+      "title": "제주삼다수 그린 무라벨 2L×12병",
+      "short": "생수 2L×12",
+      "total": 24000,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "제주삼다수 그린 무라벨, 2L, 12개 (로켓배송)",
+        "price": 12960,
+        "shipping": 0,
+        "checked_at": "2027-01-01 18:10",
+        "source_url": "https://coual.com/products/p-qf3xlw",
+        "source_note": "쿠알(쿠팡 30일 최저가 비교) 2027-01-01 18:10 기준 / 소빛(sovit.app)도 같은 가격·100ml당 54원 표시"
+      },
+      "naver": {
+        "name": "제주 삼다수 무라벨 2L×12병 (유·무라벨 랜덤) — 생활의 답, KDmall 등",
+        "price": 12960,
+        "shipping": 0,
+        "checked_at": "2027-01-01 20:12",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC%EC%82%BC%EB%8B%A4%EC%88%98%202L%2012%EB%B3%91",
+        "source_note": "네이버 검색 '네이버 가격비교' 영역 확인. 별도 판매처 24개 구성(17,890원+배송비 9,000원)도 함께 표시됨"
+      }
+    },
+    {
+      "id": "chilsung-zero",
+      "category": "drink",
+      "title": "칠성사이다 제로 355ml×24캔",
+      "short": "사이다 355ml×24",
+      "total": 8520,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "칠성사이다 제로, 355ml, 24개 (로켓배송)",
+        "price": 14160,
+        "shipping": 0,
+        "checked_at": "2027-01-01 (lowchart '1월 1일 기준')",
+        "source_url": "https://www.lowchart.com/6659211509-19680235597",
+        "source_note": "로우차트 관측 1월 1일 기준 14,160원(100ml당 166원). 같은 상품의 다른 쿠팡 상품 페이지는 15,990원(헤이딜 1/1)·16,100원(바이찬스 1/1 03:18)으로 표시돼 판매처·상품 페이지별 차이가 있음"
+      },
+      "naver": {
+        "name": "롯데칠성음료 칠성사이다제로 355ml, 24개 (가격비교 최저)",
+        "price": 11280,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:15",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%B9%A0%EC%84%B1%EC%82%AC%EC%9D%B4%EB%8B%A4%20355ml%2024%EC%BA%94",
+        "source_note": "네이버 가격비교 최저 11,280원+배송비 3,000원. 롯데칠성 공식 스토어 17,410원(무료배송) 별도"
+      }
+    },
+    {
+      "id": "wet-wipes",
+      "category": "care",
+      "title": "물티슈 100매×10팩 (캡형 기준)",
+      "short": "물티슈 100매×10",
+      "total": 1000,
+      "unit_base": "ea",
+      "unit_size": 1,
+      "unit_label": "1매당",
+      "coupang": {
+        "name": "코멧 오리지널 유아용 아기물티슈 캡형, 50g×100매×10개 (로켓배송)",
+        "price": 10890,
+        "shipping": 0,
+        "checked_at": "2027-01-01 15:16",
+        "source_url": "https://kkultime.co.kr/p/W9tOmEMD1MQ3vf18gjUP2w",
+        "source_note": "꿀타임 2027-01-01 15:16 확인 기준. 와우회원가는 9,890원으로 표시"
+      },
+      "naver": {
+        "name": "시치미 쓱 데일리 물티슈 캡형 100매×10개 (가격비교 최저·비광고)",
+        "price": 11900,
+        "shipping": 0,
+        "checked_at": "2027-01-01 20:14",
+        "source_url": "https://search.naver.com/search.naver?query=%EB%AC%BC%ED%8B%B0%EC%8A%88%20100%EB%A7%A4%2010%ED%8C%A9",
+        "source_note": "광고 상품(아망아망 베이직 8,300원 무료배송)은 제외한 최저 표시가 기준. 노브랜드 도톰한 물티슈는 8,590원+배송비 7,900원"
+      }
+    },
+    {
+      "id": "kleenex-30",
+      "category": "care",
+      "title": "크리넥스 데코앤소프트 3겹 27m×30롤",
+      "short": "화장지 27m×30롤",
+      "total": 810,
+      "unit_base": "m",
+      "unit_size": 10,
+      "unit_label": "10m당",
+      "coupang": {
+        "name": "크리넥스 데코 앤 소프트 화장지 3겹, 27m×30롤×1개 (로켓배송)",
+        "price": 21570,
+        "shipping": 0,
+        "checked_at": "2027-01-01 20:01",
+        "source_url": "https://kkultime.co.kr/p/PzHRad6mjAVT71dC-J2Fjg",
+        "source_note": "꿀타임 2027-01-01 20:01 기준(10m당 266원). 역대 최저 19,070원(2026-11-09)"
+      },
+      "naver": {
+        "name": "유한킴벌리 크리넥스 데코앤소프트 화장지 3겹 27m, 30롤, 1팩",
+        "price": 15340,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:25",
+        "source_url": "https://search.naver.com/search.naver?query=%ED%81%AC%EB%A6%AC%EB%84%A5%EC%8A%A4%20%EB%8D%B0%EC%BD%94%EC%95%A4%EC%86%8C%ED%94%84%ED%8A%B8%2030%EB%A1%A4%2027m",
+        "source_note": "네이버 가격비교 최저 15,340원+배송비 3,000원(판매처 139곳 집계)"
+      }
+    },
+    {
+      "id": "pril-dish",
+      "category": "care",
+      "title": "프릴 베이킹소다 주방세제 리필 1L×3개",
+      "short": "주방세제 1L×3",
+      "total": 3000,
+      "unit_base": "ml",
+      "unit_size": 100,
+      "unit_label": "100ml당",
+      "coupang": {
+        "name": "프릴 시크릿 오브 베이킹소다 주방세제 그린허브향 리필, 1L, 3개 (로켓배송)",
+        "price": 12720,
+        "shipping": 0,
+        "checked_at": "2026-12-27 (lowchart 관측)",
+        "source_url": "https://www.lowchart.com/8414440556-17396933711",
+        "source_note": "로우차트 2026-12-27 기준 12,720원(100ml당 424원). 같은 라인 퓨어레몬향은 13,470원(12-24 기준)으로 향에 따라 가격이 다름"
+      },
+      "naver": {
+        "name": "헨켈 프릴 베이킹소다 주방세제 리필 1L×3개 (가격비교 최저)",
+        "price": 13020,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:16",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%EB%B0%A9%EC%84%B8%EC%A0%9C%201L",
+        "source_note": "네이버 가격비교 최저 13,020원+배송비 3,000원. 향(레몬·와일드베리 등)이 쿠팡 상품과 다를 수 있음. 헨켈 공식몰 쿠폰가 18,900원(무료배송) 별도"
+      }
+    },
+    {
+      "id": "hetbahn-24",
+      "category": "kitchen",
+      "title": "햇반 210g×24개",
+      "short": "즉석밥 210g×24",
+      "total": 5040,
+      "unit_base": "g",
+      "unit_size": 100,
+      "unit_label": "100g당",
+      "coupang": {
+        "name": "햇반 백미밥, 210g×24개 (로켓프레시)",
+        "price": 26600,
+        "shipping": 0,
+        "checked_at": "2026-12-30 15:02",
+        "source_url": "https://kkultime.co.kr/p/aJhIqwkZIQPqNR5neXMA8Q",
+        "source_note": "꿀타임 마지막 확인 2026-12-30 15:02(100g당 528원). 1/1 기준 재확인 필요"
+      },
+      "naver": {
+        "name": "CJ제일제당 햇반 윤기가득쌀밥 210g×24개 (가격비교 최저)",
+        "price": 23900,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:22",
+        "source_url": "https://search.naver.com/search.naver?query=%ED%96%87%EB%B0%98%20210g%2024%EA%B0%9C",
+        "source_note": "네이버 가격비교 최저 23,900원+배송비 3,000원(=26,900원). 네이버가 함께 표시한 '배송비포함 혜택가'는 25,370원(멤버십 혜택 반영). CJ제일제당 공식몰 27,900원(무료배송) 별도. 쿠팡 상품은 '백미밥', 네이버 최저는 '윤기가득쌀밥'으로 라인업이 다름"
+      }
+    },
+    {
+      "id": "shinramyun-30",
+      "category": "kitchen",
+      "title": "농심 신라면 120g×30개",
+      "short": "신라면 120g×30",
+      "total": 30,
+      "unit_base": "ea",
+      "unit_size": 1,
+      "unit_label": "1개당",
+      "coupang": {
+        "name": "가격 추적 사이트 값이 서로 엇갈려 실측 확인 필요",
+        "price": null,
+        "shipping": null,
+        "checked_at": null,
+        "source_url": "https://www.coupang.com/",
+        "source_note": "2027-01-01 20:07 쿠팡 검색 페이지 접근이 '요청하신 페이지의 사용권한이 없습니다'로 차단되어 직접 확인하지 못함. 추적 사이트 값: 19,900원(로우차트 12-02)·21,000원(다나와 12-31)·22,280원(헤이딜, 품절 표시)·28,520원(타이밍). 쿠팡 광고 노출가 22,200원·22,280원"
+      },
+      "naver": {
+        "name": "농심 신라면 120g 30개 1박스 (네이버플러스 스토어, 서진이아빠)",
+        "price": 22750,
+        "shipping": 0,
+        "checked_at": "2027-01-01 20:23",
+        "source_url": "https://search.naver.com/search.naver?query=%EC%8B%A0%EB%9D%BC%EB%A9%B4%20120g%2030%EA%B0%9C",
+        "source_note": "네이버플러스 스토어 무료배송 단일 판매처 기준. 네이버 가격비교 최저 표시는 19,420원+배송비 8,910원인데 네이버가 따로 표시한 '배송비포함 혜택가'는 22,280원으로 계산이 맞지 않아 비교에서 제외함. 다른 판매처: 20,290원(쿠폰가)+배송비 3,900원, 디케이스토아 23,980원(무료배송)"
+      }
+    },
+    {
+      "id": "maxim-100",
+      "category": "kitchen",
+      "title": "맥심 모카골드 마일드 12g×100개입",
+      "short": "커피믹스 100개입",
+      "total": 100,
+      "unit_base": "ea",
+      "unit_size": 1,
+      "unit_label": "1개당",
+      "coupang": {
+        "name": "맥심 모카골드 마일드 커피믹스, 12g×100개입×1박스 (로켓배송)",
+        "price": 16100,
+        "shipping": 0,
+        "checked_at": "2027-01-01 17:02",
+        "source_url": "https://kkultime.co.kr/p/fyLCst92tg8xslDznR7tKg",
+        "source_note": "꿀타임 2027-01-01 17:02 기준. 쿠알·하우머치도 같은 가격 표시. 역대 최저 14,680원(2026-11-23)"
+      },
+      "naver": {
+        "name": "맥심 모카골드 커피믹스 마일드, 100개입, 1개 (동서식품 공식 브랜드스토어)",
+        "price": 19680,
+        "shipping": 3000,
+        "checked_at": "2027-01-01 20:21",
+        "source_url": "https://search.naver.com/search.naver?query=%EB%A7%A5%EC%8B%AC%20%EB%AA%A8%EC%B9%B4%EA%B3%A8%EB%93%9C%20%EB%A7%88%EC%9D%BC%EB%93%9C%20100%EA%B0%9C%EC%9E%85",
+        "source_note": "이 검색어로는 네이버 '가격비교' 최저가 카드가 뜨지 않아 공식 브랜드스토어(19,680원+배송비 3,000원) 기준. 광고 상품 리테일닷컴 18,600원+배송비 3,000원"
+      }
+    }
+  ]
+}
