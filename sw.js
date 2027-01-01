@@ -1,5 +1,5 @@
-// 오프라인에서도 마지막으로 받은 데이터를 보여 주기 위한 최소 서비스워커 (v7)
-var CACHE = "unit-price-v7";
+// 오프라인에서도 마지막으로 받은 데이터를 보여 주기 위한 최소 서비스워커 (v8)
+var CACHE = "unit-price-v8";
 var ASSETS = [
   "./", "./index.html", "./style.css", "./calc.js", "./app.js", "./manifest.json", "./data/items.json",
   "./images/water.webp", "./images/cider.webp", "./images/wipes.webp", "./images/tissue.webp",

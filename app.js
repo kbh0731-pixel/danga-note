@@ -111,6 +111,31 @@
 
   function shopLabel(key) { return key === "coupang" ? "쿠팡" : "네이버"; }
 
+  // ── 가격 재확인 배지: 마지막 확인일에서 7일 이상 지나면 카드에 경고를 띄운다 ──
+  var STALE_DAYS = 7;
+  var STALE_TEXT = "가격 재확인 필요";
+  var STALE_HINT = "마지막 가격 확인 후 7일 이상 지났습니다. 구매 전 최신 가격을 확인하세요.";
+  function latestCheckedMs(shops) {
+    var latest = null;
+    for (var i = 0; i < shops.length; i++) {
+      var s = shops[i];
+      var m = s && s.checked_at ? /(\d{4})-(\d{2})-(\d{2})/.exec(String(s.checked_at)) : null;
+      if (!m) continue;
+      var t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+      if (latest == null || t > latest) latest = t;
+    }
+    return latest;
+  }
+  function staleBadgeHtml(shops) {
+    var t = latestCheckedMs(shops);
+    if (t == null) return "";
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.floor((today - t) / 86400000);
+    if (days < STALE_DAYS) return "";
+    return '<span class="stale-badge" role="note" title="' + esc(STALE_HINT) + '">⚠ ' + esc(STALE_TEXT) + "</span>";
+  }
+
   function calcLine(item, key, shop) {
     var eff = effective(shop);
     var unit = unitPrice(item, shop);
@@ -210,14 +235,14 @@
       : "";
 
     var checked = item.coupang.checked_at || item.naver.checked_at || "";
-    var micro = "확인 " + esc(checked) + " · 배송비 포함 · 변동 가능";
+    var micro = "확인 " + esc(checked) + " · 출처 쿠팡·네이버 · 배송비 포함 · 변동 가능";
 
     return (
       '<article class="item" id="item-' + sid + '" data-category="' + esc(item.category) + '">' +
         '<div class="item-main">' +
           '<div class="thumb"><img src="' + img + '" alt="' + esc(item.title) + ' 대표 이미지" width="88" height="88" loading="lazy" decoding="async"></div>' +
           '<div class="info">' +
-            '<div class="line1">' + line1 + "</div>" +
+            '<div class="line1">' + line1 + staleBadgeHtml([item.coupang, item.naver]) + "</div>" +
             '<h2 class="title">' + esc(item.title) + "</h2>" +
             '<div class="prices"><span class="now">' + mainPrice + "</span></div>" +
             '<div class="sub">' + unitHtml + otherHtml + "</div>" +
@@ -402,6 +427,204 @@
       });
     });
   }
+
+  // ── GA4 트래킹 헬퍼: window.DANGA_GA4_ID 가 비어 있으면 스크립트도 이벤트도 보내지 않는다 ──
+  var SITE_COUNTRY = "kr";
+  var GA4 = (function () {
+    var id = "";
+    try { id = String(window.DANGA_GA4_ID || "").trim(); } catch (e) { id = ""; }
+    var valid = /^G-[A-Z0-9]{6,}$/.test(id) && !/X{4,}/.test(id);
+    var started = false;
+    function start() {
+      if (!valid || started) return;
+      started = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", id, { anonymize_ip: true, site_country: SITE_COUNTRY });
+    }
+    function track(name, params) {
+      if (!valid) return false;
+      start();
+      var data = {};
+      for (var k in (params || {})) { if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k]; }
+      data.site_country = SITE_COUNTRY;
+      try { window.gtag("event", name, data); } catch (e) {}
+      return true;
+    }
+    if (valid) start();
+    return { track: track, ready: function () { return valid; } };
+  })();
+  window.DANGA_TRACK = GA4.track;
+
+  function hostOf(href) {
+    try { return new URL(href, location.href).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+  }
+  function storeFromLink(a) {
+    var shop = a.closest ? a.closest(".d-shop") : null;
+    var nameEl = shop ? shop.querySelector(".d-name") : null;
+    if (nameEl) {
+      if (/(^|\s)naver(\s|$)/.test(nameEl.className)) return "naver";
+      if (/(^|\s)coupang(\s|$)/.test(nameEl.className)) return "coupang";
+    }
+    var host = hostOf(a.getAttribute("href") || "");
+    if (/coupang|coual|lowchart|sovit/.test(host)) return "coupang";
+    if (/naver/.test(host)) return "naver";
+    return host;
+  }
+  function cardIdOf(el) {
+    var card = el.closest ? el.closest(".item") : null;
+    return card ? String(card.id || "").replace(/^item-/, "") : "";
+  }
+
+  // 클릭 위임: 아웃바운드 제휴/출처 링크 · 검색 위젯 · 계산기
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var a = t.closest("a[href]");
+    if (a) {
+      var href = a.getAttribute("href") || "";
+      if (/^https?:\/\//.test(href)) {
+        GA4.track("outbound_affiliate_click", {
+          link_url: href,
+          link_domain: hostOf(href),
+          store: storeFromLink(a),
+          item_id: cardIdOf(a),
+          affiliate: a.getAttribute("data-affiliate") === "1" ? 1 : 0
+        });
+      }
+    }
+    var searchBtn = t.closest("[data-search]");
+    if (searchBtn) {
+      GA4.track("search_widget_click", { surface: "copy_search_button", item_id: cardIdOf(searchBtn), store: "coupang" });
+    } else if (t.closest("#calc-search")) {
+      GA4.track("search_widget_click", { surface: "calculator_search_button", store: "coupang" });
+    } else if (t.closest("#coupang-search-widget")) {
+      GA4.track("search_widget_click", { surface: "coupang_widget", store: "coupang" });
+    }
+    if (t.closest("#calc-example")) GA4.track("calculator_use", { surface: "calculator", trigger: "example" });
+    else if (t.closest("#calc-reset")) GA4.track("calculator_use", { surface: "calculator", trigger: "reset" });
+    else if (t.closest("#calc-toggle")) GA4.track("calculator_use", { surface: "calculator", trigger: "toggle" });
+    else if (t.closest(".calc-unit")) GA4.track("calculator_use", { surface: "calculator", trigger: "unit" });
+  }, false);
+
+  // 쿠팡 공식 위젯 iframe을 누르면 창이 blur되고 activeElement가 iframe이 된다
+  window.addEventListener("blur", function () {
+    var ae = document.activeElement;
+    if (ae && ae.tagName === "IFRAME" && ae.closest && ae.closest("#coupang-search-widget")) {
+      GA4.track("search_widget_click", { surface: "coupang_widget_iframe", store: "coupang" });
+    }
+  });
+
+  var calcInputTimer = null;
+  document.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest || !t.closest("#calc")) return;
+    clearTimeout(calcInputTimer);
+    calcInputTimer = setTimeout(function () {
+      GA4.track("calculator_use", { surface: "calculator", trigger: "input" });
+    }, 700);
+  });
+
+  // ── PWA 앱 설치 유도 슬림 배너 (beforeinstallprompt / iOS Safari 안내) ──
+  (function () {
+    var banner = document.getElementById("pwa-banner");
+    if (!banner) return;
+    var DISMISS_KEY = "danga_pwa_dismissed_at";
+    var DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
+    var standalone = false;
+    try {
+      standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    } catch (e) {}
+    if (standalone) return;
+    var dismissed = 0;
+    try { dismissed = parseInt(window.localStorage.getItem(DISMISS_KEY) || "0", 10) || 0; } catch (e) {}
+    if (dismissed && (Date.now() - dismissed) < DISMISS_MS) return;
+
+    var textEl = document.getElementById("pwa-text");
+    var installBtn = document.getElementById("pwa-install");
+    var closeBtn = document.getElementById("pwa-close");
+    var deferred = null;
+    var shown = false;
+    var closed = false;
+    var iosText = banner.getAttribute("data-ios-text") || "";
+    var installText = banner.getAttribute("data-install-text") || "";
+    var inappText = banner.getAttribute("data-inapp-text") || "";
+    var ua = navigator.userAgent || "";
+    var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    var inApp = /instagram/i.test(ua) ? "instagram"
+      : /\bbarcelona\b/i.test(ua) ? "threads"
+      : /fbav|fban|fb_iab/i.test(ua) ? "facebook"
+      : /kakaotalk/i.test(ua) ? "kakaotalk"
+      : /naver\(inapp/i.test(ua) ? "naver_inapp" : "";
+    var isSafari = !inApp && isIOS && /safari/i.test(ua) && !/crios|fxios|chrome|edgios/i.test(ua);
+
+    function show(mode) {
+      if (shown || closed) return;
+      shown = true;
+      if (mode === "inapp") {
+        if (textEl) textEl.textContent = inappText;
+        if (installBtn) installBtn.hidden = true;
+      } else if (mode === "ios") {
+        if (textEl) textEl.textContent = iosText;
+        if (installBtn) installBtn.hidden = true;
+      } else {
+        if (textEl) textEl.textContent = installText;
+        if (installBtn) installBtn.hidden = false;
+      }
+      banner.removeAttribute("hidden");
+      document.body.classList.add("has-pwa-banner");
+      return true;
+    }
+    function hide() {
+      shown = false;
+      banner.setAttribute("hidden", "");
+      document.body.classList.remove("has-pwa-banner");
+    }
+
+    window.addEventListener("beforeinstallprompt", function (ev) {
+      ev.preventDefault();
+      deferred = ev;
+      show("install");
+    });
+    if (inApp) {
+      window.setTimeout(function () {
+        if (show("inapp")) GA4.track("pwa_inapp_notice_shown", { surface: "banner", app_browser: inApp });
+      }, 1200);
+    } else if (isSafari) window.setTimeout(function () { show("ios"); }, 1200);
+    window.addEventListener("appinstalled", function () {
+      GA4.track("pwa_installed", { surface: "banner" });
+      hide();
+      try { window.localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+    });
+    if (installBtn) {
+      installBtn.addEventListener("click", function () {
+        GA4.track("pwa_install_prompt_click", { surface: "banner" });
+        if (!deferred) return;
+        var p = deferred;
+        deferred = null;
+        try {
+          p.prompt();
+          if (p.userChoice && p.userChoice.then) {
+            p.userChoice.then(function (choice) {
+              if (choice && choice.outcome === "accepted") hide();
+            });
+          }
+        } catch (e) {}
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        closed = true;
+        try { window.localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+        hide();
+      });
+    }
+  })();
 
   fetch(DATA_URL)
     .then(function (r) { return r.json(); })
