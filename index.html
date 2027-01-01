@@ -25,6 +25,12 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .foot .legal-links { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 8px 0 2px; font-size: 10.5px; }
+    .foot .legal-links a { color: var(--muted); font-weight: 700; text-decoration: none; padding: 2px 0; }
+    .foot .legal-links a:hover { color: var(--navy); text-decoration: underline; }
+    .foot .legal-links .sep { color: var(--faint); }
+  </style>
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -64,6 +70,9 @@
       <p class="source">가격 출처: 네이버 검색 '네이버 가격비교' 영역, 쿠팡 공개 가격 추적 사이트(쿠알·꿀타임·로우차트 등). 각 상품의 '상세'에서 확인 시각과 출처 링크를 볼 수 있습니다.</p>
       <p class="image-notice" id="image-notice">상품 이미지는 이해를 돕기 위한 대표(생성) 이미지입니다.</p>
       <p class="copyright">© 2027 단가 비교 노트 (가칭) · 상단 검색창은 쿠팡 파트너스 공식 검색 위젯입니다.</p>
+      <nav class="legal-links" aria-label="사이트 정보">
+        <a href="about.html">소개</a><span class="sep" aria-hidden="true">·</span><a href="privacy.html">개인정보처리방침</a>
+      </nav>
     </footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
